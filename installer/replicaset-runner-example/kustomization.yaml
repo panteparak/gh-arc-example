@@ -1,0 +1,22 @@
+kind: Kustomization
+
+generatorOptions:
+  disableNameSuffixHash: true
+
+secretGenerator:
+- name: gh-app-secret
+  files:
+    - secrets/github_app_id
+    - secrets/github_app_installation_id
+    - secrets/github_app_private_key
+
+# https://artifacthub.io/packages/helm/gha-runner-scale-set/gha-runner-scale-set
+helmCharts:
+  - name: gha-runner-scale-set
+    includeCRDs: true
+    releaseName: arc-runner-set-ubuntu-general
+    namespace: arc-runners
+    version: "0.13.0"
+    repo: oci://ghcr.io/actions/actions-runner-controller-charts
+    additionalValuesFiles:
+      - ./values-ubuntu-x64-general.yaml

@@ -1,0 +1,5 @@
+kind: Kustomization
+
+resources:
+  - controller
+  - replicaset-runner-example

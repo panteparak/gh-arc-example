@@ -1,0 +1,11 @@
+kind: Kustomization
+
+helmCharts:
+  - name: gha-runner-scale-set-controller
+    includeCRDs: true
+    releaseName: runner-scale-set-controller
+    namespace: arc-systems
+    version: "0.13.0"
+    repo: oci://ghcr.io/actions/actions-runner-controller-charts
+    additionalValuesFiles:
+      - ./values-controller.yaml
