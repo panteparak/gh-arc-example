@@ -15,9 +15,9 @@ PATH: `installer/replicaset-runner-example/secrets/`
 2. `kustomize build . --enable-helm`
 
 ### Helm
-1. `helm upgrade --install runner-scale-set-controller --namespace "arc-systems" -f installer/controller/values-controller.yaml oci://ghcr.io/actions/actions-runner-controller-charts/gha-runner-scale-set-controller --version=0.13.0`
+1. `helm upgrade --install runner-scale-set-controller -n "arc-systems" -f installer/controller/values-controller.yaml oci://ghcr.io/actions/actions-runner-controller-charts/gha-runner-scale-set-controller --version=0.13.0`
 
-2. `helm upgrade --install arc-runner-set-ubuntu-general  -n arc-runners -f installer/replicaset-runner-example/values-ubuntu-x64-general.yaml oci://ghcr.io/actions/actions-runner-controller-charts/gha-runner-scale-set --version=0.13.0`
+2. `helm upgrade --install arc-runner-set-ubuntu-general -n arc-runners -f installer/replicaset-runner-example/values-ubuntu-x64-general.yaml oci://ghcr.io/actions/actions-runner-controller-charts/gha-runner-scale-set --version=0.13.0`
 ---
 
 ## Optimizations
